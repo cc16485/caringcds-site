@@ -203,6 +203,11 @@
   .ci-hero { padding: 64px 0 40px; text-align: center; }
   .ci-hero h1 { font-size: clamp(38px, 5vw, 62px); line-height: 1.05; color: var(--navy); margin-top: 16px; }
   .ci-hero p.lead { font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 46ch; margin: 18px auto 0; }
+  .ci-video { max-width: 860px; margin: 0 auto 40px; }
+  .ci-video[hidden] { display: none; }
+  .ci-video video { width: 100%; display: block; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 14px 36px rgba(20,48,77,.14); background: #f7f3ec; }
+  .ci-video p { font-size: 15px; color: var(--muted); margin-top: 12px; }
+  .ci-video a { color: var(--teal); font-weight: 600; }
   .ci-chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
   .ci-chip { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-size: 15px; font-weight: 600; color: var(--navy); }
   .ci-chip svg { width: 18px; height: 18px; color: var(--teal); }
@@ -344,6 +349,13 @@
         <button class="ci-tab" role="tab" data-path="phone" aria-selected="false"><span class="ci-tab-i"><svg class="ci-ico"><use href="#i-phone"/></svg></span><span><b>Home phone</b><span>No app needed</span></span></button>
       </div>
 
+      <div class="ci-video" id="ciFlexVid" hidden>
+        <video controls playsinline preload="metadata" poster="/clock-in/wellsky-clock-in-poster.jpg">
+          <source src="/clock-in/wellsky-clock-in.mp4" type="video/mp4">
+        </video>
+        <p>Flexible shift video: how to create your shift, mark your tasks, and clock out. You only put in your end time. Your start time is the minute you create the shift. Share it: <a href="/clock-in/video/">caringcds.com/clock-in/video</a></p>
+      </div>
+
       <div class="ci-stage">
         <div class="ci-ph">
           <div class="ci-phone" id="ciPhone">
@@ -424,7 +436,7 @@
         tip: 'Wait a moment while it finds your location.' }].concat(after),
     flex: [ready, menu,
       { title: 'Create A Shift', icon: 'plus', screen: { img: 'create', hot: [50, 58] },
-        body: 'When the work starts, tap Create A Shift on the Shifts screen. Put in the time you will finish, pick your consumer, and choose the authorization if it asks. Tap Submit and your shift starts right then.',
+        body: 'When the work starts, tap Create A Shift on the Shifts screen. You only put in your end time, the time you will finish. Your start time is the minute you create the shift. Pick your consumer, choose the authorization if it asks, and tap Submit.',
         tip: 'It cannot go past your consumer’s authorized hours. If it will not save, call us.' }].concat(after),
     phone: [
       { title: 'Use the home phone', icon: 'phone', screen: { virtual: 'home' },
@@ -481,9 +493,11 @@
     t.onclick = function () {
       path = t.dataset.path; step = 0;
       document.querySelectorAll('.ci-tab').forEach(function (o) { o.setAttribute('aria-selected', o === t ? 'true' : 'false'); });
+      showVid();
       render();
     };
   });
+  function showVid() { var v = $('ciFlexVid'); v.hidden = path !== 'flex'; if (v.hidden) v.querySelector('video').pause(); }
   var x0 = null;
   $('ciPhone').addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   $('ciPhone').addEventListener('touchend', function (e) {
@@ -500,6 +514,7 @@
     path = m[1]; step = Math.max(0, Math.min(P[path].length - 1, (+m[2] || 1) - 1));
     document.querySelectorAll('.ci-tab').forEach(function (o) { o.setAttribute('aria-selected', o.dataset.path === path ? 'true' : 'false'); });
   }
+  showVid();
   render();
 })();
 </script>
